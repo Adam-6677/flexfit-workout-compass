@@ -10,33 +10,74 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AutoRouteImport } from './routes/auto'
+import { Route as BuilderRouteImport } from './routes/builder'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as PlayerSessionIdRouteImport } from './routes/player.$sessionId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutoRoute = AutoRouteImport.update({
+  id: '/auto',
+  path: '/auto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuilderRoute = BuilderRouteImport.update({
+  id: '/builder',
+  path: '/builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayerSessionIdRoute = PlayerSessionIdRouteImport.update({
+  id: '/player/$sessionId',
+  path: '/player/$sessionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auto': typeof AutoRoute
+  '/builder': typeof BuilderRoute
+  '/history': typeof HistoryRoute
+  '/player/$sessionId': typeof PlayerSessionIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auto': typeof AutoRoute
+  '/builder': typeof BuilderRoute
+  '/history': typeof HistoryRoute
+  '/player/$sessionId': typeof PlayerSessionIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auto': typeof AutoRoute
+  '/builder': typeof BuilderRoute
+  '/history': typeof HistoryRoute
+  '/player/$sessionId': typeof PlayerSessionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/auto' | '/builder' | '/history' | '/player/$sessionId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/auto' | '/builder' | '/history' | '/player/$sessionId'
+  id:
+    '__root__' | '/' | '/auto' | '/builder' | '/history' | '/player/$sessionId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AutoRoute: typeof AutoRoute
+  BuilderRoute: typeof BuilderRoute
+  HistoryRoute: typeof HistoryRoute
+  PlayerSessionIdRoute: typeof PlayerSessionIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +89,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auto': {
+      id: '/auto'
+      path: '/auto'
+      fullPath: '/auto'
+      preLoaderRoute: typeof AutoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/builder': {
+      id: '/builder'
+      path: '/builder'
+      fullPath: '/builder'
+      preLoaderRoute: typeof BuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/player/$sessionId': {
+      id: '/player/$sessionId'
+      path: '/player/$sessionId'
+      fullPath: '/player/$sessionId'
+      preLoaderRoute: typeof PlayerSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AutoRoute: AutoRoute,
+  BuilderRoute: BuilderRoute,
+  HistoryRoute: HistoryRoute,
+  PlayerSessionIdRoute: PlayerSessionIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
