@@ -100,6 +100,12 @@ describe("Swap exercise", () => {
     expect(ids.slice(0, 2)).toEqual(["knee-push-up", "incline-push-up"]);
     expect(ids).not.toContain("push-up");
   });
+
+  it("only suggests moves for the same muscles", () => {
+    const ids = getSwapOptions("bw-squat").map((e) => e.id);
+    expect(ids).toContain("box-squat");
+    expect(ids).not.toContain("knee-push-up");
+  });
 });
 
 describe("Repeat past workout", () => {

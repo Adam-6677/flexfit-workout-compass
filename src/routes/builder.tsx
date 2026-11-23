@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { CAT_STYLE, ExerciseVisual, LoadingState, PageHeader } from "@/components/fit-ui";
 import { SessionEditor } from "@/components/session-editor";
 import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { TH_DAYS_SHORT, TH_MONTHS, addDays, formatThaiDate, fromISO, monthGrid, sameMonth, toISO, todayISO, weekDates } from "@/lib/dates";
 import { dragExercise, readDrop } from "@/lib/dnd";
 import { CATEGORY_LABEL, EQUIPMENT_LABEL, EXERCISES, LEVEL_LABEL, type Category, type Equipment } from "@/lib/exercises";
@@ -18,8 +17,8 @@ type View = "day" | "week" | "month";
 
 export const Route = createFileRoute("/builder")({
   validateSearch: (s: Record<string, unknown>): { q?: string; session?: string } => ({
-    ...(typeof s.q === "string" && s.q ? { q: s.q } : {}),
-    ...(typeof s.session === "string" && s.session ? { session: s.session } : {}),
+    ...(typeof s["q"] === "string" && s["q"] ? { q: s["q"] } : {}),
+    ...(typeof s["session"] === "string" && s["session"] ? { session: s["session"] } : {}),
   }),
   head: () => ({
     meta: [
@@ -197,7 +196,7 @@ function BuilderPage() {
               {(Object.keys(EQUIPMENT_LABEL) as Equipment[]).map((k) => <option key={k} value={k}>{EQUIPMENT_LABEL[k]}</option>)}
             </select>
           </div>
-          <ScrollArea className="max-h-[420px] flex-1 lg:max-h-none">
+          <div className="max-h-[420px] min-h-0 flex-1 overflow-y-auto lg:max-h-none">
             <ul className="space-y-1.5 p-3">
               {library.map((e) => (
                 <li
@@ -218,7 +217,7 @@ function BuilderPage() {
               ))}
               {library.length === 0 && <li className="py-8 text-center text-sm text-muted-foreground">ไม่พบท่าที่ค้นหา</li>}
             </ul>
-          </ScrollArea>
+          </div>
         </aside>
 
         {/* Calendar + editor */}
@@ -238,7 +237,7 @@ function BuilderPage() {
 
             {view === "week" && (
               <div className="-mx-1 overflow-x-auto px-1">
-                <div className="grid min-w-[760px] grid-cols-7 gap-2">
+                <div className="grid min-w-[700px] grid-cols-7 gap-2">
                   {weekDates(anchor).map((d) => {
                     const dt = fromISO(d);
                     const list = sessions.filter((s) => s.date === d);

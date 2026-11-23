@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Workout rules (time-crunch, skip/reschedule, auto plan, swap, repeat) live as pure functions in `src/lib/workout-logic.ts` with tests in `src/lib/__tests__/`; UI only calls them, so rules stay testable.
+- App data lives in a client-side store (`src/lib/store.tsx`, persisted to localStorage, loaded after hydration); pages render a loading state until it is ready to avoid SSR date/storage mismatches.
+- The shared shell (sidebar, top bar, mobile bottom nav) is wrapped around `<Outlet />` in `__root.tsx`; the `/player/*` route renders full-screen without it.

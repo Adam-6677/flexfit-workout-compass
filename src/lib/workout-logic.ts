@@ -152,11 +152,14 @@ export function getSwapOptions(exerciseId: string, limit = 4): Exercise[] {
   const e = findExercise(exerciseId);
   if (!e) return [];
   const listed = e.alternatives.map(findExercise).filter((x): x is Exercise => !!x);
+  const muscles = e.muscle.split(" · ");
   const similar = EXERCISES.filter(
     (x) =>
       x.id !== e.id &&
       x.category === e.category &&
       x.level === "beginner" &&
+      (x.equipment === "none" || x.equipment === e.equipment) &&
+      muscles.some((m) => x.muscle.includes(m)) &&
       !listed.some((l) => l.id === x.id),
   );
   return [...listed, ...similar].slice(0, limit);
