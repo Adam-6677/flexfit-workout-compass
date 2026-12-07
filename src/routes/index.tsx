@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { CalendarX2, ChevronLeft, ChevronRight, History, Play, Plus, Sparkles, Zap } from "lucide-react";
+import { CalendarX2, LayoutGrid, ChevronLeft, ChevronRight, History, Play, Plus, Sparkles, Zap } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -66,6 +66,23 @@ function SchedulePage() {
           </>
         }
       />
+
+      <nav className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          { to: "/builder" as const, label: "จัดตารางเอง", desc: "ค้นหาท่าและลาก-วางเอง", icon: LayoutGrid },
+          { to: "/auto" as const, label: "ระบบจัดให้", desc: "ตามเป้าหมาย เวลา อุปกรณ์", icon: Sparkles },
+          { to: "/history" as const, label: "ประวัติการฝึก", desc: "ดูและทำซ้ำตารางเดิม", icon: History },
+        ].map((t) => (
+          <Link key={t.to} to={t.to} className="surface-card flex items-center gap-3 p-4 transition hover:-translate-y-px hover:shadow-card">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><t.icon className="size-5" /></span>
+            <span className="min-w-0"><span className="block text-sm font-semibold">{t.label}</span><span className="block text-xs text-muted-foreground">{t.desc}</span></span>
+          </Link>
+        ))}
+        <div className="rounded-2xl bg-gradient-primary p-4 text-primary-foreground shadow-glow">
+          <p className="text-xs font-medium opacity-80">มีเวลาน้อยวันนี้?</p>
+          <p className="mt-1 text-sm font-semibold leading-snug">เปิด Time-Crunch เหลือ 10–15 นาที ในการ์ดวันนี้ด้านล่าง</p>
+        </div>
+      </nav>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
         <div className="min-w-0 space-y-6">

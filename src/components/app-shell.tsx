@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, Bell, CalendarDays, History, LayoutGrid, Search, Settings, Sparkles } from "lucide-react";
+import { ArrowUpRight, Bell, CalendarDays, Search, Settings } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { formatThaiDate, todayISO } from "@/lib/dates";
@@ -7,9 +7,6 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/", label: "ตารางของฉัน", short: "ตาราง", icon: CalendarDays },
-  { to: "/builder", label: "จัดตารางเอง", short: "จัดเอง", icon: LayoutGrid },
-  { to: "/auto", label: "ระบบจัดให้", short: "ระบบจัด", icon: Sparkles },
-  { to: "/history", label: "ประวัติการฝึก", short: "ประวัติ", icon: History },
 ] as const;
 
 function Brand() {
@@ -54,12 +51,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
 
-        <div className="mt-8 rounded-2xl bg-gradient-primary p-4 text-primary-foreground shadow-glow">
-          <p className="text-xs font-medium opacity-80">มีเวลาน้อยวันนี้?</p>
-          <p className="mt-1 font-display text-base font-semibold leading-snug">เปิด Time-Crunch เหลือ 10–15 นาที</p>
-          <Link to="/" className="mt-3 inline-flex text-xs font-semibold underline underline-offset-4">ไปที่เซสชันวันนี้</Link>
-        </div>
-
         <div className="mt-auto border-t pt-4">
           <button className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-sidebar-foreground hover:bg-muted">
             <Settings className="size-[18px]" /> ตั้งค่า
@@ -102,21 +93,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 px-4 pb-28 pt-6 sm:px-8 lg:pb-10">{children}</main>
+        <main className="flex-1 px-4 pb-10 pt-6 sm:px-8 lg:pb-10">{children}</main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        {NAV.map((n) => (
-          <Link
-            key={n.to}
-            to={n.to}
-            className={cn("flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium", isActive(n.to) ? "text-primary" : "text-muted-foreground")}
-          >
-            <n.icon className="size-5" />
-            {n.short}
-          </Link>
-        ))}
-      </nav>
     </div>
   );
 }
