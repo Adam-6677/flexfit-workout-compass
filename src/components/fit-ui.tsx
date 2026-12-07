@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { ChevronLeft } from "lucide-react";
 import { Activity, Dumbbell, HeartPulse, Loader2, Move, Wind } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -27,10 +29,15 @@ export function CategoryBadge({ category, className }: { category: Category; cla
   );
 }
 
-export function PageHeader({ eyebrow, title, description, actions }: { eyebrow: string; title: string; description?: string; actions?: ReactNode }) {
+export function PageHeader({ eyebrow, title, description, actions, back }: { back?: boolean; eyebrow: string; title: string; description?: string; actions?: ReactNode }) {
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
+        {back && (
+          <Link to="/" className="mb-3 inline-flex items-center gap-1 rounded-lg border bg-card px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition hover:text-foreground">
+            <ChevronLeft className="size-4" /> กลับไปตารางของฉัน
+          </Link>
+        )}
         <p className="eyebrow mb-1.5">{eyebrow}</p>
         <h1 className="text-2xl font-bold tracking-tight sm:text-[28px]">{title}</h1>
         {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}

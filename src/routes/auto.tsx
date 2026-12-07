@@ -83,7 +83,7 @@ function AutoPage() {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <PageHeader
+      <PageHeader back
         eyebrow="โหมดที่ 2 · Auto-Generated Routine"
         title="ให้ระบบจัดตารางให้"
         description="บอกเป้าหมาย ระดับ เวลา และอุปกรณ์ ระบบจะจัดโครงสร้างวอร์มอัพ ท่าหลัก และปิดท้ายให้"

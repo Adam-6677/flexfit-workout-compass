@@ -141,7 +141,7 @@ function BuilderPage() {
 
   return (
     <div className="mx-auto max-w-[1400px]">
-      <PageHeader
+      <PageHeader back
         eyebrow="โหมดที่ 1 · Build My Own Routine"
         title="จัดตารางเอง"
         description="ค้นหาท่าจากคลัง ลาก-วางลงวันที่ต้องการ แล้วกำหนดเซ็ต/ครั้ง/เวลาพักได้ตามใจ"

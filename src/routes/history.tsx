@@ -65,7 +65,7 @@ function HistoryPage() {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <PageHeader eyebrow="Workout History & Audit Log" title="ประวัติการฝึกของฉัน" description="คลิกวันที่ในปฏิทินเพื่อดูว่าเคยฝึกท่าไหน กี่เซ็ต ใช้เวลากี่นาที แล้วดึงกลับมาทำซ้ำได้ทันที" />
+      <PageHeader back eyebrow="Workout History & Audit Log" title="ประวัติการฝึกของฉัน" description="คลิกวันที่ในปฏิทินเพื่อดูว่าเคยฝึกท่าไหน กี่เซ็ต ใช้เวลากี่นาที แล้วดึงกลับมาทำซ้ำได้ทันที" />
 
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
