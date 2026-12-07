@@ -1,14 +1,88 @@
-# Welcome to your Lovable project
+# Flexfit Workout Compass
+
+ช่วยออกแบบยูไอของระบบสร้างตารางการออกกำลังกายประมาณนี้ โดยมีฟังค์ชัน โหมดจัดตารางแบบไฮบริด (Hybrid Scheduling Mode):
+
+โหมดที่ 1: ผู้ใช้จัดตารางเอง (Build My Own Routine): ค้นหาท่าจากคลัง (Exercise Library) ลาก-วางจัดเป็นเซสชันประจำวัน/สัปดาห์/เดือน ในหนึ่งแผนการออกกำลังกายของผู้ใช้ กำหนดจำนวนเซ็ต/ครั้ง/เวลาพักได้ตามใจ
+
+โหมดที่ 2: ระบบจัดให้ (Auto-Generated Routine): ระบบจัดท่าให้ตามเป้าหมาย ระดับความพร้อม (Beginner/Intermediate) เวลา และอุปกรณ์ แบบเป็นแผนการออกกำลังกายในช่วงเวลาหนึ่งอาจจะ1-2สัปดาห์
+
+ระบบดูความเป็นไปและประวัติการฝึก (Workout History & Audit Log):
+
+หน้า "ประวัติการฝึกของฉัน (Workout History)": แสดงในรูปแบบปฏิทินย้อนหลัง สามารถคลิกดูรายละเอียดของวันที่ผ่านมาได้ว่าเคยฝึกท่าไหน ทำไปกี่เซ็ต ใช้เวลากี่นาที
+
+ฟังก์ชัน "ทำซ้ำตารางเดิม (Repeat Past Workout)": ผู้ใช้สามารถกดดึงตารางที่เคยทำในอดีตที่ชอบกลับมาใช้ในวันนี้ได้ทันทีด้วยคลิกเดียว
+
+เครื่องเล่นนำการออกกำลังกาย (Interactive Workout Player):
+
+รองรับทั้งตารางที่ผู้ใช้จัดเองและระบบแนะนำ
+
+มีเสียงสัญญาณจับเวลานับถอยหลัง (Rest Timer) และบอกจังหวะ
+
+มีปุ่ม "สลับท่าทางเลือก (Swap Exercise)" หากรู้สึกไม่ไหวหรือเจ็บระหว่างเล่น
+
+ฟังก์ชันอำนวยความสะดวกในชีวิตประจำวัน (Life-Fit Adaptation):
+
+Time-Crunch Mode (เซสชันด่วน 10-15 นาที): วันไหนมีเวลาน้อย กดปุ่มนี้เพื่อตัดเซ็ตเสริม เหลือเฉพาะท่าหลัก ให้จบได้ในเวลาสั้น
+
+Reschedule / Skip Day (ข้ามวันแบบยืดหยุ่น): ข้ามวันได้โดยระบบช่วยย้ายไปวันพักถัดไป ไม่ทบงานหนักจนท้อ ยูสเคสของระบบประมาณนี้ U1
+
+
+
+ จัดตารางการออกกำลังกายด้วยตนเอง
+
+ เลือกท่าฝึกจากคลัง กำหนดจำนวนเซ็ต จำนวนครั้ง และเวลาพักอย่างอิสระ บันทึกเป็นตารางส่วนตัว
+
+U2
+
+ สร้างตารางการฝึกประจำวันตามคำแนะนำของระบบ
+
+ สร้างเซสชันการฝึกประจำวันอัตโนมัติที่เหมาะสมกับอุปกรณ์ เวลา และเป้าหมาย พร้อมจัดโครงสร้างฝึก
+
+U3
+
+ ดูประวัติความเป็นไปและผลการออกกำลังกายย้อนหลัง
+
+ แสดงผลปฏิทินและรายละเอียดเซสชันที่เคยฝึกในอดีต พร้อมปุ่มทำซ้ำตารางเดิมได้อย่างรวดเร็ว
+
+U4
+
+ เครื่องเล่นนำการออกกำลังกายพร้อมจับจังหวะและเวลา
+
+ หน้าจอจับเวลานับถอยหลังเซ็ตและเวลาพัก อนิเมชันสาธิตท่า จังหวะหายใจ และฟังก์ชันสลับท่าทางเลือก
+
+U5
+
+ ปรับเวลาด่วนหรือเกลี่ยตารางเมื่อข้ามวัน
+
+ ปรับตารางเหลือ 10-15 นาทีในวันเวลาน้อย หรือย้ายเซสชันไปใส่วันพักถัดไปเมื่อกดข้ามโดยไม่ทบงาน
+
+U6
+
+ สลับท่าทางเลือกระหว่างฝึก
+
+ สลับท่าที่ผู้ใช้ได้ออกแบบตามแผนการออกกำลังกาย ไปใช้ท่าที่ผู้ใส่สามารถทำได้กว่าท่าเดิมที่ได้เลือกเอาไว้
+
+U7
+
+ ปรับตารางอัตโนมัติเมื่อกดข้ามวัน
+
+ ปรับตารางเมื่อผู้ใช้ไม่สามารถออกกำลังกายในวันนั้นได้
+
+U8
+
+ ทำซ้ำตารางเดิมจากประวัติ
+
+ คัดลอกตารางที่ผู้ใช้เคยทำไปแล้ว สามารถปรับแต่งเพิ่มเติมได้มากกว่านี้
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b14fec75-b6b0-48c1-869c-16a18f6f4518).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +94,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
